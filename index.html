@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>21th Pandan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #3f2816; 
+            background-image: repeating-linear-gradient(45deg, #3f2816 25%, transparent 25%, transparent 75%, #3f2816 75%, #3f2816), repeating-linear-gradient(45deg, #3f2816 25%, #4f331e 25%, #4f331e 75%, #3f2816 75%, #3f2816);
+            background-position: 0 0, 10px 10px;
+            background-size: 20px 20px;
+            font-family: 'Press Start 2P', cursive;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            min-height: 600px;
+            overflow: hidden;
+            text-align: center;
+            color: #ffffff;
+        }
+
+        .container {
+            position: relative;
+            width: 90%;
+            max-width: 400px;
+            padding: 20px;
+            background-color: #c6c6c6;
+            border-top: 4px solid #ffffff;
+            border-left: 4px solid #ffffff;
+            border-right: 4px solid #555555;
+            border-bottom: 4px solid #555555;
+            box-shadow: inset 4px 4px 0px #dbdbdb, inset -4px -4px 0px #8b8b8b;
+            color: #424242;
+        }
+
+        /* === LAYAR PIN === */
+        .pin-screen {
+            background-color: #1a1a1a;
+            color: #53c7c8; /* Warna Diamond */
+            font-size: 24px;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 4px solid #555;
+            box-shadow: inset 0 0 10px #000;
+            letter-spacing: 10px;
+            height: 60px;
+            line-height: 30px;
+            text-shadow: 0 0 5px #53c7c8;
+        }
+
+        .pin-screen.error {
+            color: #ff5555; /* Warna Redstone */
+            text-shadow: 0 0 5px #ff5555;
+            animation: shake 0.3s;
+        }
+
+        /* === KEYPAD ANGKA === */
+        .keypad-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .pin-btn {
+            background-color: #7d7d7d;
+            color: #fff;
+            border: none;
+            padding: 15px 0;
+            font-size: 16px;
+            font-family: 'Press Start 2P', cursive;
+            cursor: pointer;
+            border: 3px solid #555;
+            box-shadow: inset -3px -3px 0px #333, inset 3px 3px 0px #ccc;
+            text-shadow: 2px 2px 0px #333;
+        }
+
+        .pin-btn:active {
+            box-shadow: inset 3px 3px 0px #333, inset -3px -3px 0px #ccc;
+            transform: translateY(2px);
+        }
+
+        .btn-zero { grid-column: 2; }
+
+        /* PAGE ELEMENTS */
+        #cover-page { transition: opacity 0.5s ease; }
+        .mc-cake { width: 100px; animation: floatPixel 2s steps(4, end) infinite; margin-bottom: 10px; }
+
+        /* UCAPAN PAGE */
+        #wish-page { display: none; opacity: 0; transition: opacity 1s ease; }
+        .lindu-photo-mc {
+            width: 140px; height: 140px; object-fit: cover;
+            border: 6px solid #53c7c8; outline: 4px solid #327d7e;
+            margin-bottom: 15px; background: #000;
+        }
+        
+        /* VIDEO PAGE */
+        #video-page { display: none; opacity: 0; transition: opacity 1s ease; }
+        .video-frame {
+            width: 100%; height: auto; display: block; margin: 0 auto 20px auto;
+            border: 8px solid #2a2a2a; outline: 4px solid #555; background: #000;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        }
+
+        h1 { font-size: 16px; margin: 10px 0 20px 0; color: #424242; }
+        h2 { font-size: 12px; line-height: 1.5; margin-bottom: 15px; color: #424242; }
+        p { font-size: 10px; line-height: 1.8; margin-bottom: 15px; }
+        
+        /* Style Tombol Next & Replay */
+        .btn-next {
+            background-color: #5f9f46; color: white; border: none; padding: 10px 20px;
+            font-family: 'Press Start 2P', cursive; font-size: 10px; cursor: pointer;
+            border: 3px solid #333; box-shadow: inset -3px -3px 0 #222, inset 3px 3px 0 #888;
+        }
+        .btn-next:active { transform: translateY(2px); box-shadow: none; }
+
+        .highlight { color: #dfa100; text-shadow: 1px 1px 0px #7a5800; }
+        .achievement-title { color: #5f9f46; font-size: 12px; margin-bottom: 5px; }
+
+        @keyframes floatPixel { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        @keyframes shake { 0% { transform: translate(1px, 1px) rotate(0deg); } 10%, 90% { transform: translate(-1px, -2px) rotate(-1deg); } 20%, 80% { transform: translate(-3px, 0px) rotate(1deg); } 30%, 50%, 70% { transform: translate(3px, 2px) rotate(0deg); } 40%, 60% { transform: translate(1px, -1px) rotate(1deg); } 100% { transform: translate(0, 0) rotate(0); } }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="cover-page">
+            <img src="cake.png" alt="Minecraft Cake" class="mc-cake">
+            <h2>SECURE VAULT<br>Enter PIN to Unlock:</h2>
+            
+            <div class="pin-screen" id="pinDisplay">----</div>
+
+            <div class="keypad-grid">
+                <button class="pin-btn" onclick="tekanAngka(1)">1</button>
+                <button class="pin-btn" onclick="tekanAngka(2)">2</button>
+                <button class="pin-btn" onclick="tekanAngka(3)">3</button>
+                <button class="pin-btn" onclick="tekanAngka(4)">4</button>
+                <button class="pin-btn" onclick="tekanAngka(5)">5</button>
+                <button class="pin-btn" onclick="tekanAngka(6)">6</button>
+                <button class="pin-btn" onclick="tekanAngka(7)">7</button>
+                <button class="pin-btn" onclick="tekanAngka(8)">8</button>
+                <button class="pin-btn" onclick="tekanAngka(9)">9</button>
+                <button class="pin-btn btn-zero" onclick="tekanAngka(0)">0</button>
+            </div>
+            
+            <p style="font-size: 8px; color: #666; margin-top: 10px;">Hint: Hari ini</p>
+        </div>
+
+        <div id="wish-page">
+            <div class="achievement-title">⭐ ACCESS GRANTED!</div>
+            <img src="foto_dia.jpg" alt="Foto Lindu" class="lindu-photo-mc">
+            <h1>Happy level up 21th!</h1>
+            <p>Selamat ulang tahun pacarkuu, semoga bahagia dan sehat selalu yaa, <span class="highlight">Lindu Pandan</span>!</p>
+            <p>semogaaa panjang umur dan tercapai semua keinginanmu</p>
+            <br>
+            <P>Aku sayang kamu, selalu</P>
+            <button class="btn-next" onclick="bukaHalaman(2)">Next Level >></button>
+        </div>
+
+        <div id="video-page">
+            <div class="achievement-title">🎬 MEMORY REPLAY</div>
+            <h1>Our Best Moments</h1>
+            <video class="video-frame" controls>
+                <source src="video_kita.mp4" type="video/mp4">
+                Browser kamu tidak support video tag.
+            </video>
+            <p>Terima kasih sudah menjadi partner main terbaik di server kehidupan ini! 🎮💖</p>
+            
+            <button class="btn-next" onclick="location.reload()" style="background-color: #c0392b; margin-top: 10px;">Replay Game ↺</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script>
+        // === KONFIGURASI PASSWORD ===
+        const PASSWORD_BENAR = "0301"; 
+        
+        let inputSekarang = "";
+        const display = document.getElementById("pinDisplay");
+
+        function tekanAngka(angka) {
+            if (inputSekarang.length < 4) {
+                inputSekarang += angka;
+                updateLayar();
+                if (inputSekarang.length === 4) {
+                    setTimeout(cekPassword, 300); 
+                }
+            }
+        }
+
+        function updateLayar() {
+            let text = "";
+            for(let i=0; i<inputSekarang.length; i++) text += "*";
+            for(let i=inputSekarang.length; i<4; i++) text += "-";
+            display.innerText = text;
+            display.classList.remove("error");
+        }
+
+        function cekPassword() {
+            if (inputSekarang === PASSWORD_BENAR) {
+                display.style.color = "#5f9f46"; 
+                display.innerText = "OPEN";
+                setTimeout(() => { bukaHalaman(1); }, 800);
+            } else {
+                display.classList.add("error"); 
+                display.innerText = "ERR!";
+                inputSekarang = ""; 
+                setTimeout(() => {
+                    display.classList.remove("error");
+                    updateLayar();
+                }, 1000);
+            }
+        }
+
+        function bukaHalaman(step) {
+            var cover = document.getElementById('cover-page');
+            var wish = document.getElementById('wish-page');
+            var videoPage = document.getElementById('video-page');
+
+            if (step === 1) {
+                cover.style.opacity = '0';
+                setTimeout(function() {
+                    cover.style.display = 'none';
+                    wish.style.display = 'block';
+                    setTimeout(function() {
+                        wish.style.opacity = '1';
+                        playMinecraftConfetti();
+                    }, 100);
+                }, 500);
+            } else if (step === 2) {
+                wish.style.opacity = '0';
+                setTimeout(function() {
+                    wish.style.display = 'none';
+                    videoPage.style.display = 'block';
+                    setTimeout(function() {
+                        videoPage.style.opacity = '1';
+                    }, 100);
+                }, 500);
+            }
+        }
+
+        function playMinecraftConfetti() {
+            var duration = 3 * 1000;
+            var animationEnd = Date.now() + duration;
+            var mcColors = ['#5f9f46', '#8b5e3c', '#53c7c8', '#ffd700'];
+            var interval = setInterval(function() {
+                var timeLeft = animationEnd - Date.now();
+                if (timeLeft <= 0) return clearInterval(interval);
+                var particleCount = 50 * (timeLeft / duration);
+                confetti({
+                    particleCount: particleCount, spread: 360, origin: { y: 0.6 },
+                    colors: mcColors, shapes: ['square'], scalar: 1.2
+                });
+            }, 250);
+        }
+    </script>
+</body>
+</html>
